@@ -1,8 +1,8 @@
 {
   "info": {
-    "name": "Task Manager API",
-    "_postman_id": "task-manager-api",
-    "description": "Express + MongoDB Task Manager API",
+    "name": "Task Manager API - Day 4",
+    "_postman_id": "task-manager-api-day4",
+    "description": "Express + MongoDB Task Manager API with Validations, Relationships and Error Handling",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -68,7 +68,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Ahmed\",\n  \"email\": \"ahmed@gmail.com\",\n  \"password\": \"123456\",\n  \"role\": \"admin\"\n}"
+              "raw": "{\n  \"name\": \"Ahmed Ali\",\n  \"email\": \"ahmed@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"user\"\n}"
             },
             "url": {
               "raw": "http://localhost:3000/api/users",
@@ -91,7 +91,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Ahmed Updated\",\n  \"email\": \"ahmed_new@gmail.com\",\n  \"password\": \"654321\",\n  \"role\": \"user\"\n}"
+              "raw": "{\n  \"name\": \"Ahmed Updated\",\n  \"email\": \"ahmed_updated@example.com\",\n  \"role\": \"admin\"\n}"
             },
             "url": {
               "raw": "http://localhost:3000/api/users/USER_ID_HERE",
@@ -161,7 +161,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Finish Lab\",\n  \"description\": \"Complete the express mongodb lab\",\n  \"status\": \"pending\",\n  \"priority\": \"high\",\n  \"dueDate\": \"2026-08-25\",\n  \"assignedTo\": \"USER_ID_HERE\"\n}"
+              "raw": "{\n  \"title\": \"Implement User Authentication\",\n  \"description\": \"Setup JWT and password hashing\",\n  \"status\": \"created\",\n  \"priority\": 8,\n  \"dueDate\": \"2026-08-30\",\n  \"assignedTo\": \"USER_ID_HERE\",\n  \"collaborators\": [\"COLLABORATOR_ID_1\", \"COLLABORATOR_ID_2\"]\n}"
             },
             "url": {
               "raw": "http://localhost:3000/api/tasks",
@@ -184,7 +184,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Finish Lab Updated\",\n  \"description\": \"Completed the lab\",\n  \"status\": \"done\",\n  \"priority\": \"low\",\n  \"dueDate\": \"2026-08-25\",\n  \"assignedTo\": \"USER_ID_HERE\"\n}"
+              "raw": "{\n  \"title\": \"Implement User Authentication (In Progress)\",\n  \"status\": \"in progress\",\n  \"priority\": 9\n}"
             },
             "url": {
               "raw": "http://localhost:3000/api/tasks/TASK_ID_HERE",

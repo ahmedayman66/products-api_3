@@ -7,11 +7,32 @@ const {
   updateTask,
   deleteTask,
 } = require("../controllers/taskController");
+const {
+  createTaskValidator,
+  updateTaskValidator,
+} = require("../validators/taskValidators");
+const { validateMongoId } = require("../validators/validateObjectId");
+const handleValidationResults = require("../validators/validationResult");
 
 router.get("/", getAllTasks);
-router.get("/:id", getTaskById);
-router.post("/", createTask);
-router.put("/:id", updateTask);
-router.delete("/:id", deleteTask);
+
+router.get("/:id", validateMongoId("id"), handleValidationResults, getTaskById);
+
+router.post("/", createTaskValidator, handleValidationResults, createTask);
+
+router.put(
+  "/:id",
+  validateMongoId("id"),
+  updateTaskValidator,
+  handleValidationResults,
+  updateTask
+);
+
+router.delete(
+  "/:id",
+  validateMongoId("id"),
+  handleValidationResults,
+  deleteTask
+);
 
 module.exports = router;

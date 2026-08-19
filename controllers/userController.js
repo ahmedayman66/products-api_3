@@ -1,10 +1,15 @@
 const User = require("../models/User");
+const HttpError = require("../util/HttpError");
 
 // Get all users
 const getAllUsers = async (req, res, next) => {
   try {
-    const users = await User.find();
-    res.status(200).json(users);
+    const users = await User.find().select("-password");
+    res.status(200).json({
+      status: "success",
+      count: users.length,
+      data: users,
+    });
   } catch (err) {
     next(err);
   }
@@ -13,11 +18,14 @@ const getAllUsers = async (req, res, next) => {
 // Get single user by id
 const getUserById = async (req, res, next) => {
   try {
-    const user = await User.findById(req.params.id);
+    const user = await User.findById(req.params.id).select("-password");
     if (!user) {
-      return res.status(404).json({ msg: "User not found" });
+      return next(new HttpError(404, "User not found"));
     }
-    res.status(200).json(user);
+    res.status(200).json({
+      status: "success",
+      data: user,
+    });
   } catch (err) {
     next(err);
   }
@@ -27,7 +35,14 @@ const getUserById = async (req, res, next) => {
 const createUser = async (req, res, next) => {
   try {
     const user = await User.create(req.body);
-    res.status(201).json(user);
+    // Don't return password in response
+    const userObj = user.toObject();
+    delete userObj.password;
+
+    res.status(201).json({
+      status: "success",
+      data: userObj,
+    });
   } catch (err) {
     next(err);
   }
@@ -39,11 +54,15 @@ const updateUser = async (req, res, next) => {
     const user = await User.findByIdAndUpdate(req.params.id, req.body, {
       new: true,
       runValidators: true,
-    });
+    }).select("-password");
+
     if (!user) {
-      return res.status(404).json({ msg: "User not found" });
+      return next(new HttpError(404, "User not found"));
     }
-    res.status(200).json(user);
+    res.status(200).json({
+      status: "success",
+      data: user,
+    });
   } catch (err) {
     next(err);
   }
@@ -54,9 +73,12 @@ const deleteUser = async (req, res, next) => {
   try {
     const user = await User.findByIdAndDelete(req.params.id);
     if (!user) {
-      return res.status(404).json({ msg: "User not found" });
+      return next(new HttpError(404, "User not found"));
     }
-    res.status(200).json({ msg: "User deleted successfully" });
+    res.status(200).json({
+      status: "success",
+      message: "User deleted successfully",
+    });
   } catch (err) {
     next(err);
   }
